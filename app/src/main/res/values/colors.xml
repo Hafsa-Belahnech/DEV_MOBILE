@@ -2,26 +2,47 @@
 <!--
  Projet : EduPulse AI
  Fichier : colors.xml
- Description : Palette de couleurs commune à toute l'application
- Responsable : HAFSA BELAHNECH
-
+ Description : Palette de couleurs commune (indigo / violet / cyan)
+ Responsable :
+ - HAFSA BELAHNECH
 -->
 <resources>
-    <color name="primary">#3949AB</color>
-    <color name="primary_dark">#283593</color>
-    <color name="accent">#00BFA5</color>
-    <color name="background">#F5F7FB</color>
+
+    <!-- Main palette -->
+    <color name="primary">#5146C9</color>
+    <color name="primary_dark">#39319B</color>
+    <color name="primary_light">#8B80F5</color>
+    <color name="primary_soft">#EFEDFF</color>
+    <color name="gradient_end">#8065E8</color>
+    <color name="accent">#159A82</color>
+
+    <!-- Backgrounds -->
+    <color name="background">#F5F6FC</color>
     <color name="surface">#FFFFFF</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#616161</color>
-    <color name="text_hint">#9E9E9E</color>
-    <color name="stroke">#CFD8DC</color>
-    <color name="error">#D32F2F</color>
 
-    <!-- Niveaux de vigilance (utilisés par les autres écrans) -->
-    <color name="vigilance_low">#2E7D32</color>
-    <color name="vigilance_medium">#F9A825</color>
-    <color name="vigilance_high">#C62828</color>
+    <!-- Text -->
+    <color name="text_primary">#252344</color>
+    <color name="text_secondary">#77758B</color>
+    <color name="text_hint">#A5A4B5</color>
+    <color name="stroke">#E7E7F0</color>
+
+    <!-- Status -->
+    <color name="error">#DC4545</color>
+
+    <!-- Vigilance -->
+    <color name="vigilance_low">#159A82</color>
+    <color name="vigilance_medium">#D58A27</color>
+    <color name="vigilance_high">#DC4545</color>
+
+    <color name="vigilance_low_bg">#E2F5EF</color>
+    <color name="vigilance_medium_bg">#FFF3DE</color>
+    <color name="vigilance_high_bg">#FCE8E8</color>
+
+    <!-- Effects -->
+    <color name="decor">#26FFFFFF</color>
+    <color name="ripple_light">#44FFFFFF</color>
+    <color name="ripple_primary">#225146C9</color>
+
 </resources>

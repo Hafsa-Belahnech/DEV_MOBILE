@@ -2,31 +2,72 @@
 <!--
  Projet : EduPulse AI
  Fichier : strings.xml
- Description : Textes centralisés de l'application (chaque membre ajoute ses chaînes dans sa section)
- Responsable : HAFSA BELAHNECH
-
+ Description : Textes centralisés de toute l'application
+ Responsable :
+ - HAFSA BELAHNECH
 -->
 <resources>
     <string name="app_name">EduPulse AI</string>
+    <string name="back_description">Retour</string>
 
-    <!-- ===== Membre 1 : LoginActivity ===== -->
+    <!-- ===== Membre 1 : Login ===== -->
     <string name="login_subtitle">Votre assistant pour réussir vos études</string>
     <string name="login_title">Connexion</string>
+    <string name="login_intro">Connectez-vous pour suivre votre progression</string>
     <string name="hint_username">Identifiant</string>
     <string name="hint_password">Mot de passe</string>
-    <string name="label_profile">Profil</string>
-    <string name="role_student">Étudiant</string>
-    <string name="role_teacher">Enseignant</string>
     <string name="btn_login">Se connecter</string>
     <string name="logo_description">Logo EduPulse AI</string>
     <string name="error_username_empty">Veuillez saisir votre identifiant</string>
     <string name="error_password_empty">Veuillez saisir votre mot de passe</string>
     <string name="error_credentials">Identifiant ou mot de passe incorrect</string>
-    <string name="error_role_mismatch">Le profil choisi ne correspond pas à ce compte</string>
-    <string name="demo_accounts">Comptes de test : etudiant / 1234 — prof / 1234</string>
+    <string name="demo_accounts">Compte de test : etudiant / 1234</string>
 
-    <!-- ===== Membre 2 : DashboardActivity (à compléter) ===== -->
-    <!-- ===== Membre 3 : ModulesActivity (à compléter) ===== -->
-    <!-- ===== Membre 4 : SuiviActivity (à compléter) ===== -->
-    <!-- ===== Membre 5 : ConseilsActivity (à compléter) ===== -->
+    <!-- ===== Membre 2 : Dashboard ===== -->
+    <string name="title_dashboard">Tableau de bord</string>
+    <string name="dash_welcome">Bienvenue 👋</string>
+    <string name="dash_subtitle">Voici où vous en êtes aujourd\'hui</string>
+    <string name="dash_progress_title">Ma progression</string>
+    <string name="dash_vigilance_medium">Vigilance : Moyen</string>
+    <string name="dash_progress_value">65 % — 3 modules suivis</string>
+    <string name="dash_next_title">Prochaine session d\'étude</string>
+    <string name="dash_next_value">Statistiques — demain à 14:00</string>
+    <string name="btn_modules">Mes modules</string>
+    <string name="btn_suivi">Mon suivi</string>
+    <string name="btn_conseils">Conseils</string>
+    <string name="avatar_description">Menu du profil</string>
+
+    <!-- ===== Membre 3 : Modules ===== -->
+    <string name="title_modules">Mes modules</string>
+    <string name="filter_label">Filtrer par vigilance</string>
+    <string name="module_details_title">Détails du module</string>
+    <string name="module_placeholder">Sélectionnez un module dans la liste</string>
+    <string name="vigilance_none">Vigilance : —</string>
+    <string name="btn_advice">Voir les conseils</string>
+
+    <!-- ===== Membre 4 : Suivi ===== -->
+    <string name="title_suivi">Mon suivi</string>
+    <string name="suivi_new_title">Nouvelle session d\'étude</string>
+    <string name="hint_session_title">Titre de la session</string>
+    <string name="btn_pick_date">Date</string>
+    <string name="btn_pick_time">Heure</string>
+    <string name="suivi_datetime_placeholder">Aucune date choisie</string>
+    <string name="cb_reminder">Me rappeler cette session</string>
+    <string name="btn_add_session">Ajouter la session</string>
+    <string name="suivi_list_title">Mes sessions planifiées</string>
+
+    <!-- ===== Membre 5 : Conseils ===== -->
+    <string name="title_conseils">Conseils</string>
+    <string name="conseils_for">Conseils pour vous</string>
+    <string name="conseils_default">Planifiez des sessions courtes et régulières, consultez les ressources du module chaque semaine et n\'hésitez pas à contacter votre tuteur.</string>
+    <string name="feeling_title">Comment vous sentez-vous ?</string>
+    <string name="feeling_good">Plutôt bien 😊</string>
+    <string name="feeling_medium">Moyen 😐</string>
+    <string name="feeling_hard">En difficulté 😟</string>
+    <string name="difficulties_title">Mes difficultés</string>
+    <string name="diff_time">Gestion du temps</string>
+    <string name="diff_understanding">Compréhension du cours</string>
+    <string name="diff_motivation">Motivation</string>
+    <string name="diff_tech">Problèmes techniques</string>
+    <string name="btn_support">Demander du soutien</string>
 </resources>

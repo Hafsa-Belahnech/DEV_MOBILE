@@ -1,9 +1,10 @@
 /*
  * Projet : EduPulse AI
  * Fichier : LoginActivity.java
- * Description : Interface d'authentification (identifiant, mot de passe, profil Étudiant/Enseignant)
- * Responsable : HAFSA BELAHNECH
-*/
+ * Description : Interface d'authentification de l'étudiant (identifiant, mot de passe)
+ * Responsable :
+ *  - HAFSA BELAHNECH
+ */
 package com.emsi.edupulse_ai;
 
 import android.content.Intent;
@@ -11,8 +12,6 @@ import android.os.Bundle;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,18 +22,14 @@ import java.util.Map;
 
 public class LoginActivity extends AppCompatActivity {
 
-    // Clés utilisées par DashboardActivity : getStringExtra("username") / getStringExtra("role")
+    // Clé utilisée par DashboardActivity : getStringExtra("username")
     public static final String EXTRA_USERNAME = "username";
-    public static final String EXTRA_ROLE = "role";
 
     private EditText etUsername, etPassword;
-    private RadioGroup rgRole;
-    private RadioButton rbStudent, rbTeacher;
     private Button btnLogin;
 
-    // Comptes fictifs (données statiques, pas de base de données pour ce TP)
+    // Comptes fictifs (données statiques)
     private final Map<String, String> mots2passe = new HashMap<>();
-    private final Map<String, Boolean> estEtudiant = new HashMap<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,9 +38,6 @@ public class LoginActivity extends AppCompatActivity {
 
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
-        rgRole = findViewById(R.id.rgRole);
-        rbStudent = findViewById(R.id.rbStudent);
-        rbTeacher = findViewById(R.id.rbTeacher);
         btnLogin = findViewById(R.id.btnLogin);
 
         initialiserComptes();
@@ -64,13 +56,8 @@ public class LoginActivity extends AppCompatActivity {
 
     private void initialiserComptes() {
         mots2passe.put("etudiant", "1234");
-        estEtudiant.put("etudiant", true);
-
         mots2passe.put("amine", "edu2026");
-        estEtudiant.put("amine", true);
-
-        mots2passe.put("prof", "1234");
-        estEtudiant.put("prof", false);
+        mots2passe.put("sara", "1234");
     }
 
     private void tenterConnexion() {
@@ -95,18 +82,9 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // 3) Profil choisi cohérent avec le compte
-        boolean profilEtudiantChoisi = rbStudent.isChecked();
-        if (profilEtudiantChoisi != estEtudiant.get(user)) {
-            Toast.makeText(this, R.string.error_role_mismatch, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // 4) Connexion réussie -> Tableau de bord
-        String role = getString(profilEtudiantChoisi ? R.string.role_student : R.string.role_teacher);
+        // 3) Connexion réussie -> Tableau de bord
         Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
         intent.putExtra(EXTRA_USERNAME, user);
-        intent.putExtra(EXTRA_ROLE, role);
         startActivity(intent);
         finish(); // empêche le retour vers l'écran de connexion avec le bouton Retour
     }

@@ -2,16 +2,35 @@
 <!--
  Projet : EduPulse AI
  Fichier : themes.xml
- Description : Thème cohérent appliqué à toute l'application (sans ActionBar : chaque écran utilise une Toolbar)
- Responsable : HAFSA BELAHNECH
-
+ Description : Thème global (sans ActionBar : chaque écran a sa Toolbar)
+ Responsable(s) :
+ - HAFSA BELAHNECH
 -->
+
 <resources>
-    <style name="Theme.EduPulse_AI" parent="Theme.Material3.Light.NoActionBar">
+
+    <style name="Theme.EduPulseAI"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
         <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
+
         <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <item name="colorControlActivated">@color/primary</item>
+
         <item name="android:windowBackground">@color/background</item>
         <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/background</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+
     </style>
+
 </resources>
