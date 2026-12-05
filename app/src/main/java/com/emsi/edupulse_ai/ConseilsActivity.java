@@ -1,3 +1,9 @@
+/*
+ * Projet : EduPulse AI
+ * Fichier : ModulesActivity.java
+ * Description : Consultation des modules (ListView + ArrayAdapter, filtre Spinner par vigilance)
+ * Responsable : meriem aazzi
+ */
 package com.emsi.edupulse_ai;
 
 import android.content.Intent;
