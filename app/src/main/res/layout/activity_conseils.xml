@@ -2,7 +2,7 @@
  * Projet : EduPulse AI
  * Fichier : LoginActivity.java
  * Description : Interface d'authentification (identifiant, mot de passe, profil Étudiant/Enseignant)
- * Responsable : HAFSA BELAHNECH
+ * Responsable : Meriem AAZZI
 */
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
