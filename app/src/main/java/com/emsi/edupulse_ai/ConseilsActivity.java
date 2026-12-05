@@ -1,5 +1,10 @@
 package com.emsi.edupulse_ai;
-
+/*
+ * Projet : EduPulse AI
+ * Fichier : LoginActivity.java
+ * Description : Interface d'authentification (identifiant, mot de passe, profil Étudiant/Enseignant)
+ * Responsable : Meriem AAZZI
+ */
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
