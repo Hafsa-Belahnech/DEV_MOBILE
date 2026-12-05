@@ -1,3 +1,12 @@
+ /*
+ * Projet : EduPulse AI
+ * Fichier : LoginActivity.java
+ * Description : Interface d'authentification (identifiant, mot de passe, profil Étudiant/Enseignant)
+ * Responsable : AAZZI Meriem
+ * Fichier : ModulesActivity.java
+ * Description : Consultation des modules (ListView + ArrayAdapter, filtre Spinner par vigilance)
+
+ */
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
