@@ -55,6 +55,9 @@
     <string name="cb_reminder">Me rappeler cette session</string>
     <string name="btn_add_session">Ajouter la session</string>
     <string name="suivi_list_title">Mes sessions planifiées</string>
+    <string name="suivi_delete_hint">Touchez une session pour la supprimer</string>
+    <string name="suivi_empty">Aucune session planifiée</string>
+
 
     <!-- ===== Membre 5 : Conseils ===== -->
     <string name="title_conseils">Conseils</string>
@@ -70,4 +73,5 @@
     <string name="diff_motivation">Motivation</string>
     <string name="diff_tech">Problèmes techniques</string>
     <string name="btn_support">Demander du soutien</string>
+
 </resources>
