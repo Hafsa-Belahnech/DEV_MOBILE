@@ -3,7 +3,7 @@
  Projet : EduPulse AI
  Fichier : activity_login.xml
  Description : Interface graphique d'authentification
- Responsable : HAFSA BELAHNECH
+ Responsable : Meriem AAZZI
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
