@@ -1,15 +1,18 @@
- /*
- * Projet : EduPulse AI
- * Fichier : LoginActivity.java
- * Description : Interface d'authentification (identifiant, mot de passe, profil Étudiant/Enseignant)
- * Responsable : Meriem AAZZI
-*/
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+- Projet : EduPulse AI
+- Fichier : activity_conseils.xml
+- Description : Interface des conseils et soutien selon le niveau de vigilance
+- Responsable : Meriem AAZZI
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:context=".ConseilsActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -53,13 +56,14 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- ListView alimentée par un ArrayAdapter -->
+            <!-- ListView alimentée par un ArrayAdapter dans ConseilsActivity.java -->
             <ListView
                 android:id="@+id/listConseils"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
                 android:layout_marginTop="8dp"
-                android:background="#E8EAF6" />
+                android:background="#E8EAF6"
+                tools:listitem="@android:layout/simple_list_item_1" />
 
             <TextView
                 android:layout_width="wrap_content"
