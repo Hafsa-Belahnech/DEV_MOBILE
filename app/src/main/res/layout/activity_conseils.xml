@@ -1,158 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 - Projet : EduPulse AI
-- Fichier : activity_conseils.xml
-- Description : Interface des conseils et soutien selon le niveau de vigilance
+- Fichier : ConseilsActivity.java
+- Description : Écran de conseils, ressenti, difficultés et demande de soutien
 - Responsable : Meriem AAZZI
--->
+    -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ConseilsActivity">
+    android:background="@color/background">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#3F51B5"
-        app:title="Conseils et soutien"
-        app:titleTextColor="#FFFFFF" />
+        android:background="@color/surface"
+        app:title="@string/title_conseils"
+        app:titleTextColor="@color/text_primary"
+        app:titleTextAppearance="@style/EduText.Title"/>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
+
+            <!-- Header -->
 
             <TextView
-                android:id="@+id/tvModule"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Module : Général"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:text="VOTRE ACCOMPAGNEMENT"
+                android:textColor="@color/primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"/>
 
             <TextView
-                android:id="@+id/tvVigilance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Vigilance : moyen"
-                android:textSize="16sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Conseils d'accompagnement"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <!-- ListView alimentée par un ArrayAdapter dans ConseilsActivity.java -->
-            <ListView
-                android:id="@+id/listConseils"
-                android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_marginTop="8dp"
-                android:background="#E8EAF6"
-                tools:listitem="@android:layout/simple_list_item_1" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Comment vous sentez-vous ?"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <RadioGroup
-                android:id="@+id/rgRessenti"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="7dp"
+                android:text="Conseils et soutien"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
 
-                <RadioButton
-                    android:id="@+id/rbBien"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Je me sens bien" />
+            <!-- Module Information -->
 
-                <RadioButton
-                    android:id="@+id/rbMoyen"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Je me sens un peu perdu(e)" />
-
-                <RadioButton
-                    android:id="@+id/rbDifficile"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Je suis en grande difficulté" />
-            </RadioGroup>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Mes difficultés"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <CheckBox
-                android:id="@+id/cbComprehension"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Compréhension du cours" />
-
-            <CheckBox
-                android:id="@+id/cbTemps"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Manque de temps" />
-
-            <CheckBox
-                android:id="@+id/cbMotivation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Manque de motivation" />
-
-            <CheckBox
-                android:id="@+id/cbOrganisation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Organisation / méthode de travail" />
-
-            <!-- Deux boutons côte à côte avec layout_weight -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvModule"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Module : Général"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvVigilance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Vigilance : moyen"
+                    android:textColor="@color/vigilance_medium"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+            <!-- Advice List -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="15dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/conseils_for"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <ListView
+                    android:id="@+id/listConseils"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_tile"
+                    android:divider="@color/stroke"
+                    android:dividerHeight="1dp"
+                    android:padding="4dp"/>
+
+            </LinearLayout>
+
+            <!-- Feeling -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/feeling_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <RadioGroup
+                    android:id="@+id/rgRessenti"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rbBien"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="5dp"
+                        android:text="@string/feeling_good"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        app:buttonTint="@color/checkbox_tint"/>
+
+                    <RadioButton
+                        android:id="@+id/rbMoyen"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="5dp"
+                        android:text="@string/feeling_medium"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        app:buttonTint="@color/checkbox_tint"/>
+
+                    <RadioButton
+                        android:id="@+id/rbDifficile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="5dp"
+                        android:text="@string/feeling_hard"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        app:buttonTint="@color/checkbox_tint"/>
+
+                </RadioGroup>
+
+            </LinearLayout>
+
+            <!-- Difficulties -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/difficulties_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <CheckBox
+                    android:id="@+id/cbComprehension"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/diff_understanding"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:buttonTint="@color/checkbox_tint"/>
+
+                <CheckBox
+                    android:id="@+id/cbTemps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/diff_time"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:buttonTint="@color/checkbox_tint"/>
+
+                <CheckBox
+                    android:id="@+id/cbMotivation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/diff_motivation"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:buttonTint="@color/checkbox_tint"/>
+
+                <CheckBox
+                    android:id="@+id/cbOrganisation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Organisation / méthode de travail"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:buttonTint="@color/checkbox_tint"/>
+
+            </LinearLayout>
+
+            <!-- Actions -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 android:orientation="horizontal">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnRetour"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="52dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="4dp"
-                    android:text="Retour" />
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_button_outline"
+                    android:text="@string/back_description"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary"
+                    android:textSize="13sp"
+                    android:stateListAnimator="@null"/>
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnEnvoyer"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:layout_marginStart="4dp"
-                    android:text="Envoyer la demande" />
+                    android:layout_height="52dp"
+                    android:layout_weight="1.7"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="@string/btn_support"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:stateListAnimator="@null"/>
+
             </LinearLayout>
+
         </LinearLayout>
+
     </ScrollView>
+
 </LinearLayout>
