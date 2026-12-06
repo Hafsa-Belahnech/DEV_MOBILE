@@ -1,18 +1,10 @@
 package com.emsi.edupulse_ai;
-/*
- * Projet : EduPulse AI
- * Fichier : LoginActivity.java
- * Description : Interface d'authentification (identifiant, mot de passe, profil Étudiant/Enseignant)
- * Responsable : Meriem AAZZI
- */
+
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.ListView;
+import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,7 +18,7 @@ import java.util.ArrayList;
 public class ConseilsActivity extends AppCompatActivity {
 
     private TextView tvModule, tvVigilance;
-    private ListView listConseils;
+    private LinearLayout containerConseils;
     private RadioGroup rgRessenti;
     private CheckBox cbComprehension, cbTemps, cbMotivation, cbOrganisation;
     private Button btnEnvoyer, btnRetour;
@@ -49,7 +41,7 @@ public class ConseilsActivity extends AppCompatActivity {
         // findViewById : relier le Java au XML
         tvModule = findViewById(R.id.tvModule);
         tvVigilance = findViewById(R.id.tvVigilance);
-        listConseils = findViewById(R.id.listConseils);
+        containerConseils = findViewById(R.id.containerConseils);
         rgRessenti = findViewById(R.id.rgRessenti);
         cbComprehension = findViewById(R.id.cbComprehension);
         cbTemps = findViewById(R.id.cbTemps);
@@ -68,44 +60,57 @@ public class ConseilsActivity extends AppCompatActivity {
         tvModule.setText("Module : " + moduleName);
         tvVigilance.setText("Vigilance : " + vigilance);
 
-        // 2) Données (ArrayList) + ArrayAdapter + ListView
-        final ArrayList<String> conseils = getConseils(vigilance);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                conseils
-        );
-        listConseils.setAdapter(adapter);
-
-        // Clic sur un conseil : on l'affiche dans un Toast
-        listConseils.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                String conseil = (String) parent.getItemAtPosition(position);
-                Toast.makeText(ConseilsActivity.this, conseil, Toast.LENGTH_SHORT).show();
-            }
-        });
+        // 2) Afficher les conseils dynamiquement dans containerConseils
+        afficherConseils(getConseils(vigilance));
 
         // 3) Bouton Envoyer : vérifier le ressenti puis demander confirmation
-        btnEnvoyer.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (rgRessenti.getCheckedRadioButtonId() == -1) {
-                    Toast.makeText(ConseilsActivity.this,
-                            "Veuillez indiquer votre ressenti", Toast.LENGTH_SHORT).show();
-                } else {
-                    afficherConfirmation();
-                }
+        btnEnvoyer.setOnClickListener(v -> {
+            if (rgRessenti.getCheckedRadioButtonId() == -1) {
+                Toast.makeText(ConseilsActivity.this,
+                        "Veuillez indiquer votre ressenti", Toast.LENGTH_SHORT).show();
+            } else {
+                afficherConfirmation();
             }
         });
 
         // 4) Bouton Retour -> revient au Dashboard
-        btnRetour.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
+        btnRetour.setOnClickListener(v -> finish());
+    }
+
+    /** Ajoute chaque conseil sous forme de bloc lisible et complet. */
+    private void afficherConseils(ArrayList<String> conseils) {
+        containerConseils.removeAllViews();
+
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (12 * density);
+        int marginTop = (int) (8 * density);
+        int textColor = getResources().getColor(R.color.text_primary, getTheme());
+
+        for (int i = 0; i < conseils.size(); i++) {
+            String conseil = conseils.get(i);
+
+            TextView tvConseil = new TextView(this);
+            tvConseil.setText("• " + conseil);
+            tvConseil.setTextColor(textColor);
+            tvConseil.setTextSize(14f);
+            tvConseil.setBackgroundResource(R.drawable.bg_tile);
+            tvConseil.setPadding(pad, pad, pad, pad);
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            if (i > 0) {
+                params.topMargin = marginTop;
             }
-        });
+            tvConseil.setLayoutParams(params);
+
+            tvConseil.setOnClickListener(v ->
+                    Toast.makeText(ConseilsActivity.this, conseil, Toast.LENGTH_SHORT).show()
+            );
+
+            containerConseils.addView(tvConseil);
+        }
     }
 
     /** Liste de conseils selon le niveau de vigilance. */
