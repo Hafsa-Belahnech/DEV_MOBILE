@@ -35,7 +35,6 @@ android {
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
-    implementation(libs.compiler)
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation("androidx.room:room-runtime:2.8.5")
