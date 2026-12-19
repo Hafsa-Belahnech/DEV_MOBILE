@@ -1,10 +1,11 @@
+
 /*
  * Projet : EduPulse AI
  * Fichier : LoginActivity.java
- * Description : Interface d'authentification de l'étudiant (identifiant, mot de passe)
- * Responsable :
- *  - HAFSA BELAHNECH
+ * Description : Interface d'authentification de l'étudiant
+ * Responsable : HAFSA BELAHNECH
  */
+
 package com.emsi.edupulse_ai;
 
 import android.content.Intent;
@@ -16,35 +17,42 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.HashMap;
+import com.emsi.edupulse_ai.database.AppDB;
+import com.emsi.edupulse_ai.database.DatabaseClient;
+import com.emsi.edupulse_ai.entity.Etudiant;
+
 import java.util.Locale;
-import java.util.Map;
 
 public class LoginActivity extends AppCompatActivity {
 
-    // Clé utilisée par DashboardActivity : getStringExtra("username")
+    // Clés utilisées pour transmettre les informations vers les autres Activities.
     public static final String EXTRA_USERNAME = "username";
+    public static final String EXTRA_ETUDIANT_ID = "etudiantId";
+    public static final String EXTRA_ROLE = "role";
 
     private EditText etUsername, etPassword;
     private Button btnLogin;
 
-    // Comptes fictifs (données statiques)
-    private final Map<String, String> mots2passe = new HashMap<>();
+    // Référence vers la base de données Room.
+    private AppDB db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        // Récupération des composants de l'interface.
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
 
-        initialiserComptes();
+        // Initialisation de la base de données.
+        db = DatabaseClient.getInstance(this);
 
+        // Action du bouton de connexion.
         btnLogin.setOnClickListener(v -> tenterConnexion());
 
-        // Valider depuis la touche "Terminé" du clavier
+        // Valider depuis la touche "Terminé" du clavier.
         etPassword.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 tenterConnexion();
@@ -54,38 +62,54 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    private void initialiserComptes() {
-        mots2passe.put("etudiant", "1234");
-        mots2passe.put("amine", "edu2026");
-        mots2passe.put("sara", "1234");
-    }
-
     private void tenterConnexion() {
-        String user = etUsername.getText().toString().trim().toLowerCase(Locale.ROOT);
+
+        String user = etUsername.getText().toString()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
         String pwd = etPassword.getText().toString();
 
-        // 1) Champs non vides
+        // 1) Vérification des champs non vides.
         if (user.isEmpty()) {
             etUsername.setError(getString(R.string.error_username_empty));
             etUsername.requestFocus();
             return;
         }
+
         if (pwd.isEmpty()) {
             etPassword.setError(getString(R.string.error_password_empty));
             etPassword.requestFocus();
             return;
         }
 
-        // 2) Compte existant et mot de passe correct
-        if (!mots2passe.containsKey(user) || !pwd.equals(mots2passe.get(user))) {
-            Toast.makeText(this, R.string.error_credentials, Toast.LENGTH_SHORT).show();
+        // 2) Vérification des identifiants dans la base de données Room.
+        Etudiant etudiant = db.recupEtudiantDAO()
+                .verifierConnexion(user, pwd);
+
+        if (etudiant == null) {
+            Toast.makeText(
+                    this,
+                    R.string.error_credentials,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
-        // 3) Connexion réussie -> Tableau de bord
-        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-        intent.putExtra(EXTRA_USERNAME, user);
+        // 3) Connexion réussie : ouverture du tableau de bord.
+        Intent intent = new Intent(
+                LoginActivity.this,
+                DashboardActivity.class
+        );
+
+        // Transmission des informations de l'étudiant connecté.
+        intent.putExtra(EXTRA_USERNAME, etudiant.getUsername());
+        intent.putExtra(EXTRA_ETUDIANT_ID, etudiant.getId());
+        intent.putExtra(EXTRA_ROLE, etudiant.getRole());
+
         startActivity(intent);
-        finish(); // empêche le retour vers l'écran de connexion avec le bouton Retour
+
+        // Empêche le retour vers l'écran de connexion.
+        finish();
     }
 }
