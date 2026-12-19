@@ -35,9 +35,14 @@ android {
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
+    implementation(libs.compiler)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation("androidx.room:room-runtime:2.8.5")
+    implementation(libs.room.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    annotationProcessor("androidx.room:room-compiler:2.8.5")
+
 }
