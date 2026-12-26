@@ -44,6 +44,7 @@ public class DatabaseClient {
                             DATABASE_NAME
                     )
                     .addCallback(DATABASE_CALLBACK)
+                    //appel du DAO
                     .allowMainThreadQueries()
                     .build();
         }
