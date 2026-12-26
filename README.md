@@ -36,4 +36,18 @@ Offrir aux étudiants un outil simple et accessible pour suivre leur parcours ac
 
 ---
 
+## Captures d'écran des interfaces de l'application mobile
+
+  <img width="354" height="775" alt="WhatsApp Image 2026-12-19 at 23 03 15" src="https://github.com/user-attachments/assets/8cc39398-bda3-4284-a27e-f62661a34580" />      
+
+  <img width="338" height="753" alt="WhatsApp Image 2026-12-19 at 23 03 16" src="https://github.com/user-attachments/assets/e42c73a1-489c-4414-a396-b9572e41d46d" />      
+  
+  <img width="354" height="785" alt="WhatsApp Image 2026-12-19 at 23 03 15 jpe" src="https://github.com/user-attachments/assets/721b4e03-e842-4863-abc5-17f7d20a45de" />     
+
+  <img width="363" height="781" alt="WhatsApp Image 2026-12-19 at 23 03 17" src="https://github.com/user-attachments/assets/a938122e-d79f-4610-a421-3de6c140eae3" />
+
+
+
+---
+
 **EduPulse AI – Un parcours d’apprentissage plus intelligent.** 
