@@ -9,7 +9,7 @@ import com.emsi.edupulse_ai.dao.SeanceDAO;
 import com.emsi.edupulse_ai.dao.DemandeSoutienDAO;
 
 import com.emsi.edupulse_ai.entity.Etudiant;
-import com.emsi.edupulse_ai.entity.ModuleEntity;
+import com.emsi.edupulse_ai.entity.Module;
 import com.emsi.edupulse_ai.entity.Seance;
 import com.emsi.edupulse_ai.entity.DemandeSoutien;
 
@@ -17,7 +17,7 @@ import com.emsi.edupulse_ai.entity.DemandeSoutien;
 @Database(
         entities = {
                 Etudiant.class,
-                ModuleEntity.class,
+                Module.class,
                 Seance.class,
                 DemandeSoutien.class
         },

@@ -30,7 +30,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.emsi.edupulse_ai.database.AppDB;
 import com.emsi.edupulse_ai.database.DatabaseClient;
 import com.emsi.edupulse_ai.entity.Etudiant;
-import com.emsi.edupulse_ai.entity.ModuleEntity;
+import com.emsi.edupulse_ai.entity.Module;
 import com.emsi.edupulse_ai.entity.Seance;
 
 import java.util.ArrayList;
@@ -174,10 +174,10 @@ public class SuiviActivity extends AppCompatActivity {
     private void chargerModules() {
         modules.clear();
 
-        List<ModuleEntity> liste = database.recupModuleDAO()
+        List<Module> liste = database.recupModuleDAO()
                 .afficherParEtudiant(etudiantId);
 
-        for (ModuleEntity module : liste) {
+        for (Module module : liste) {
             modules.add(module.getNom());
         }
 

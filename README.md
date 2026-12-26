@@ -9,7 +9,7 @@ L’application est composée de cinq activités :
 
 1. **Login Activity :** Permet aux étudiants de se connecter à leurs comptes.
 2. **Dashboard Activity :** Présente un aperçu de la progression académique, du niveau de vigilance et des principales fonctionnalités.
-3. **Modules Activity :** Permet de consulter les modules, de les filtrer selon leur niveau de vigilance et d’afficher leurs détails.
+3. **Modules Activity :** Permet de consulter les moduleEntities, de les filtrer selon leur niveau de vigilance et d’afficher leurs détails.
 4. **Suivi Activity :** Permet de planifier et de gérer les séances d’étude.
 5. **Conseils et Soutien Activity :** Propose des conseils personnalisés et permet aux étudiants de partager leur ressenti et leurs difficultés académiques.
 

@@ -25,7 +25,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.emsi.edupulse_ai.database.AppDB;
 import com.emsi.edupulse_ai.database.DatabaseClient;
 import com.emsi.edupulse_ai.entity.Etudiant;
-import com.emsi.edupulse_ai.entity.ModuleEntity;
+import com.emsi.edupulse_ai.entity.Module;
 
 import java.util.List;
 
@@ -164,11 +164,11 @@ public class DashboardActivity extends AppCompatActivity {
                 "Bienvenue, " + username + " (" + role + ")"
         );
 
-        // Récupérer uniquement les modules de l'étudiant connecté
-        List<ModuleEntity> modules = database.recupModuleDAO()
+        // Récupérer uniquement les moduleEntities de l'étudiant connecté
+        List<Module> moduleEntities = database.recupModuleDAO()
                 .afficherParEtudiant(etudiant.getId());
 
-        if (modules.isEmpty()) {
+        if (moduleEntities.isEmpty()) {
             tvProgression.setText(
                     "Progression : —\n0 module suivi"
             );
@@ -179,34 +179,34 @@ public class DashboardActivity extends AppCompatActivity {
         // Calculer la progression moyenne
         int somme = 0;
 
-        for (ModuleEntity module : modules) {
+        for (Module module : moduleEntities) {
             somme += module.getProgression();
         }
 
         int progression = (int) Math.round(
-                (double) somme / modules.size()
+                (double) somme / moduleEntities.size()
         );
 
         tvProgression.setText(
                 "Progression : " + progression + "% — "
-                        + modules.size() + " modules suivis"
+                        + moduleEntities.size() + " moduleEntities suivis"
         );
 
         // Calculer le niveau de vigilance global
-        vigilance = calculerVigilance(modules);
+        vigilance = calculerVigilance(moduleEntities);
 
         tvVigilance.setText(
                 "Niveau de vigilance : " + vigilance
         );
     }
 
-    private String calculerVigilance(List<ModuleEntity> modules) {
+    private String calculerVigilance(List<Module> moduleEntities) {
 
         boolean niveauMoyen = false;
         boolean niveauFaible = false;
 
         // Retenir le niveau de vigilance le plus élevé
-        for (ModuleEntity module : modules) {
+        for (Module module : moduleEntities) {
 
             String niveau = module.getVigilance();
 

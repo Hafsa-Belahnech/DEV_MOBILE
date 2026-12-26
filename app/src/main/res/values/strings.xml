@@ -29,16 +29,16 @@
     <string name="dash_subtitle">Voici où vous en êtes aujourd\'hui</string>
     <string name="dash_progress_title">Ma progression</string>
     <string name="dash_vigilance_medium">Vigilance : Moyen</string>
-    <string name="dash_progress_value">65 % — 3 modules suivis</string>
+    <string name="dash_progress_value">65 % — 3 moduleEntities suivis</string>
     <string name="dash_next_title">Prochaine session d\'étude</string>
     <string name="dash_next_value">Statistiques — demain à 14:00</string>
-    <string name="btn_modules">Mes modules</string>
+    <string name="btn_modules">Mes moduleEntities</string>
     <string name="btn_suivi">Mon suivi</string>
     <string name="btn_conseils">Conseils</string>
     <string name="avatar_description">Menu du profil</string>
 
     <!-- ===== Membre 3 : Modules ===== -->
-    <string name="title_modules">Mes modules</string>
+    <string name="title_modules">Mes moduleEntities</string>
     <string name="filter_label">Filtrer par vigilance</string>
     <string name="module_details_title">Détails du module</string>
     <string name="module_placeholder">Sélectionnez un module dans la liste</string>
