@@ -1,5 +1,11 @@
 package com.emsi.edupulse_ai.dao;
 
+/*
+ * Projet : EduPulse AI
+ * Fichier : EtudiantDAO.java
+ * Description :
+ * Responsable : HAFSA AJABBOUNE
+ */
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
