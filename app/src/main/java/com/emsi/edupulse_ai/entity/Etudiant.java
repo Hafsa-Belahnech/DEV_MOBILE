@@ -3,7 +3,7 @@ package com.emsi.edupulse_ai.entity;
  * Projet : EduPulse AI
  * Fichier : Etudiant.java
  * Description :
- * Responsable : HAFSA AJABBOUNE
+ * Responsable : HAFSA BELAHNECH
  */
 
 import androidx.annotation.NonNull;
