@@ -3,7 +3,7 @@ package com.emsi.edupulse_ai.entity;
  * Projet : EduPulse AI
  * Fichier : Etudiant.java
  * Description :
- * Responsable : HAFSA BELAHNECH
+ * Responsable : HAFSA  AJJABOUNE
  */
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -103,5 +103,4 @@ public class Module {
     }
 }
 
-//Les getters permettent de lire les attributs et les setters permettent de les modifier.
 
