@@ -26,13 +26,25 @@ import com.emsi.edupulse_ai.database.AppDB;
 import com.emsi.edupulse_ai.database.DatabaseClient;
 import com.emsi.edupulse_ai.entity.Etudiant;
 import com.emsi.edupulse_ai.entity.Module;
+import com.emsi.edupulse_ai.entity.Seance;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class DashboardActivity extends AppCompatActivity {
 
-    private TextView tvWelcome, tvVigilance, tvProgression;
-    private Button btnModules, btnSuivi, btnConseils;
+    private TextView tvWelcome;
+    private TextView tvVigilance;
+    private TextView tvProgression;
+    private TextView tvNextSession;
+
+    private Button btnModules;
+    private Button btnSuivi;
+    private Button btnConseils;
 
     private String username = "";
     private String role = "";
@@ -45,7 +57,6 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // 1. Récupérer les données envoyées par LoginActivity
         Intent intent = getIntent();
 
         username = intent.getStringExtra("username");
@@ -59,7 +70,6 @@ public class DashboardActivity extends AppCompatActivity {
             role = "";
         }
 
-        // 2. Configurer la Toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -67,84 +77,69 @@ public class DashboardActivity extends AppCompatActivity {
             getSupportActionBar().setTitle(R.string.title_dashboard);
         }
 
-        // 3. Lier les composants de l'interface XML
         tvWelcome = findViewById(R.id.tvWelcome);
         tvVigilance = findViewById(R.id.tvVigilance);
         tvProgression = findViewById(R.id.tvProgression);
+        tvNextSession = findViewById(R.id.tvNextSession);
 
         btnModules = findViewById(R.id.btnModules);
         btnSuivi = findViewById(R.id.btnSuivi);
         btnConseils = findViewById(R.id.btnConseils);
 
-        // 4. Récupérer l'instance de la base Room existante
         database = DatabaseClient.getInstance(this);
 
-        // 5. Navigation vers Mes modules
         btnModules.setOnClickListener(v -> {
             Intent i = new Intent(
                     DashboardActivity.this,
                     ModulesActivity.class
             );
-
             i.putExtra("username", username);
             startActivity(i);
         });
 
-        // 6. Navigation vers Mon suivi
         btnSuivi.setOnClickListener(v -> {
             Intent i = new Intent(
                     DashboardActivity.this,
                     SuiviActivity.class
             );
-
             i.putExtra("username", username);
             startActivity(i);
         });
 
-        // 7. Navigation vers Conseils
         btnConseils.setOnClickListener(v -> {
             Intent i = new Intent(
                     DashboardActivity.this,
                     ConseilsActivity.class
             );
-
             i.putExtra("username", username);
             i.putExtra("vigilance", vigilance);
             startActivity(i);
         });
 
-        // 8. Afficher le PopupMenu au clic sur le message de bienvenue
         tvWelcome.setOnClickListener(this::showPopupMenu);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-
-        // Actualiser les données à chaque retour sur le Dashboard
         chargerDonneesEtudiant();
     }
 
     private void chargerDonneesEtudiant() {
 
-        // Affichage par défaut lorsque les données sont indisponibles
         vigilance = "Non évalué";
 
-        String nomAffiche = username.isEmpty()
-                ? "Étudiant"
-                : username;
-
-        tvWelcome.setText("Bienvenue, " + nomAffiche);
+        tvWelcome.setText("Bienvenue 👋");
         tvVigilance.setText("Niveau de vigilance : " + vigilance);
         tvProgression.setText("Progression : non disponible");
+        tvNextSession.setText("Aucune session planifiée");
 
-        if (username.isEmpty()) {
+        if (username == null || username.trim().isEmpty()) {
             return;
         }
 
-        // Rechercher l'étudiant connecté dans Room
         Etudiant etudiant = database.recupEtudiantDAO()
-                .rechercherParUsername(username);
+                .rechercherParUsername(username.trim());
 
         if (etudiant == null) {
             Toast.makeText(
@@ -152,61 +147,61 @@ public class DashboardActivity extends AppCompatActivity {
                     "Étudiant introuvable dans la base",
                     Toast.LENGTH_SHORT
             ).show();
-
             return;
         }
 
-        // Récupérer le nom et le rôle depuis la base
         username = etudiant.getUsername();
         role = etudiant.getRole();
 
-        tvWelcome.setText(
-                "Bienvenue, " + username + " (" + role + ")"
-        );
+        String nomAffiche = username;
 
-        // Récupérer uniquement les moduleEntities de l'étudiant connecté
-        List<Module> moduleEntities = database.recupModuleDAO()
+        if (!nomAffiche.isEmpty()) {
+            nomAffiche = nomAffiche.substring(0, 1).toUpperCase()
+                    + nomAffiche.substring(1);
+        }
+
+        tvWelcome.setText("Bienvenue, " + nomAffiche + " 👋");
+
+        List<Module> modules = database.recupModuleDAO()
                 .afficherParEtudiant(etudiant.getId());
 
-        if (moduleEntities.isEmpty()) {
-            tvProgression.setText(
-                    "Progression : —\n0 module suivi"
+        if (modules == null || modules.isEmpty()) {
+            tvProgression.setText("Progression : —\n0 module suivi");
+            tvVigilance.setText("Niveau de vigilance : Non évalué");
+            vigilance = "Non évalué";
+        } else {
+
+            int somme = 0;
+
+            for (Module module : modules) {
+                somme += module.getProgression();
+            }
+
+            int progression = Math.round(
+                    (float) somme / modules.size()
             );
 
-            return;
+            tvProgression.setText(
+                    "Progression : " + progression + "% — "
+                            + modules.size() + " modules suivis"
+            );
+
+            vigilance = calculerVigilance(modules);
+
+            tvVigilance.setText(
+                    "Niveau de vigilance : " + vigilance
+            );
         }
 
-        // Calculer la progression moyenne
-        int somme = 0;
-
-        for (Module module : moduleEntities) {
-            somme += module.getProgression();
-        }
-
-        int progression = (int) Math.round(
-                (double) somme / moduleEntities.size()
-        );
-
-        tvProgression.setText(
-                "Progression : " + progression + "% — "
-                        + moduleEntities.size() + " moduleEntities suivis"
-        );
-
-        // Calculer le niveau de vigilance global
-        vigilance = calculerVigilance(moduleEntities);
-
-        tvVigilance.setText(
-                "Niveau de vigilance : " + vigilance
-        );
+        chargerProchaineSession(etudiant.getId());
     }
 
-    private String calculerVigilance(List<Module> moduleEntities) {
+    private String calculerVigilance(List<Module> modules) {
 
         boolean niveauMoyen = false;
         boolean niveauFaible = false;
 
-        // Retenir le niveau de vigilance le plus élevé
-        for (Module module : moduleEntities) {
+        for (Module module : modules) {
 
             String niveau = module.getVigilance();
 
@@ -235,7 +230,95 @@ public class DashboardActivity extends AppCompatActivity {
         return "Non évalué";
     }
 
-    // Afficher le menu contextuel
+    private void chargerProchaineSession(int etudiantId) {
+
+        List<Seance> seances = database.recupSeanceDAO()
+                .afficherParEtudiant(etudiantId);
+
+        if (seances == null || seances.isEmpty()) {
+            tvNextSession.setText("Aucune session planifiée");
+            return;
+        }
+
+        Seance prochaine = null;
+        Date dateProchaine = null;
+        Date maintenant = new Date();
+
+        for (Seance seance : seances) {
+
+            Date dateSeance = convertirDate(
+                    seance.getDate(),
+                    seance.getHeure()
+            );
+
+            if (dateSeance == null || dateSeance.before(maintenant)) {
+                continue;
+            }
+
+            if (dateProchaine == null || dateSeance.before(dateProchaine)) {
+                dateProchaine = dateSeance;
+                prochaine = seance;
+            }
+        }
+
+        if (prochaine == null) {
+            tvNextSession.setText("Aucune session future planifiée");
+            return;
+        }
+
+        String titre = prochaine.getTitre();
+
+        if (titre == null || titre.trim().isEmpty()) {
+            titre = "Session d'étude";
+        }
+
+        String dateAffichee = prochaine.getDate();
+        String heureAffichee = prochaine.getHeure();
+
+        tvNextSession.setText(
+                titre + "\n" + dateAffichee + " à " + heureAffichee
+        );
+    }
+
+    private Date convertirDate(String date, String heure) {
+
+        if (date == null || date.trim().isEmpty()) {
+            return null;
+        }
+
+        if (heure == null || heure.trim().isEmpty()) {
+            heure = "00:00";
+        }
+
+        String[] formats = {
+                "dd/MM/yyyy HH:mm",
+                "d/M/yyyy HH:mm",
+                "yyyy-MM-dd HH:mm",
+                "dd-MM-yyyy HH:mm",
+                "yyyy/MM/dd HH:mm"
+        };
+
+        String valeur = date.trim() + " " + heure.trim();
+
+        for (String format : formats) {
+
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat(
+                        format,
+                        Locale.getDefault()
+                );
+
+                sdf.setLenient(false);
+                return sdf.parse(valeur);
+
+            } catch (ParseException ignored) {
+                // Essayer le format suivant
+            }
+        }
+
+        return null;
+    }
+
     private void showPopupMenu(View anchor) {
 
         PopupMenu popup = new PopupMenu(this, anchor);
@@ -249,7 +332,6 @@ public class DashboardActivity extends AppCompatActivity {
         popup.show();
     }
 
-    // Créer le menu de la Toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
 
@@ -271,7 +353,6 @@ public class DashboardActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // Gérer les actions du menu
     private boolean handleMenuItem(MenuItem item) {
 
         int id = item.getItemId();

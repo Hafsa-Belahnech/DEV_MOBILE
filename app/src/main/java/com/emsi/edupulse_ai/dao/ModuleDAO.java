@@ -1,3 +1,4 @@
+
 package com.emsi.edupulse_ai.dao;
 
 import androidx.room.Dao;
@@ -11,29 +12,25 @@ import com.emsi.edupulse_ai.entity.Module;
 
 import java.util.List;
 
-@Dao //indique à Room que cette interface contient les méthodes permettant d'interagir avec la table de la base de données.
-
-//CRUD signifie :
-//- Create : créer.
-//- Read : lire.
-//- Update : modifier.
-//- Delete : supprimer.
+// Indique à Room que cette interface contient
+// les méthodes d'accès à la table des modules.
+@Dao
 public interface ModuleDAO {
 
     // CREATE : ajouter un module.
-    @Insert(onConflict = OnConflictStrategy.ABORT) //signifie que l'insertion est annulée en cas de conflit.
-    long inserer(Module module); //représente l'identifiant de la ligne insérée.
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    long inserer(Module module);
 
     // READ : récupérer les modules d'un étudiant.
-    @Query("SELECT * FROM Module WHERE etudiantId = :etudiantId")
-    List<Module> afficherParEtudiant(int etudiantId); //retourner une liste d'objets ModuleEntity.
+    @Query("SELECT * FROM modules WHERE etudiantId = :etudiantId")
+    List<Module> afficherParEtudiant(int etudiantId);
 
     // READ : rechercher un module par son identifiant.
-    @Query("SELECT * FROM Module WHERE id = :id LIMIT 1") //limite le résultat à une seule ligne.
+    @Query("SELECT * FROM modules WHERE id = :id LIMIT 1")
     Module rechercherParId(int id);
 
-    // READ : filtrer les modules selon le niveau de vigilance.
-    @Query("SELECT * FROM Module WHERE etudiantId = :etudiantId AND vigilance = :vigilance")
+    // READ : filtrer les modules selon leur niveau de vigilance.
+    @Query("SELECT * FROM modules WHERE etudiantId = :etudiantId AND vigilance = :vigilance")
     List<Module> filtrerParVigilance(int etudiantId, String vigilance);
 
     // UPDATE : modifier un module.
@@ -45,6 +42,6 @@ public interface ModuleDAO {
     int supprimer(Module module);
 
     // DELETE : supprimer un module à partir de son identifiant.
-    @Query("DELETE FROM Module WHERE id = :id")
+    @Query("DELETE FROM modules WHERE id = :id")
     int supprimerParId(int id);
 }

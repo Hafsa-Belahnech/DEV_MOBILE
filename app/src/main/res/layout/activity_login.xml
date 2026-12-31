@@ -122,7 +122,7 @@
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:stateListAnimator="@null"/>
+                android:stateListAnimator="@null"/>  <!--Kay7ayyad elevation animation l'default.-->
 
         </LinearLayout>
 

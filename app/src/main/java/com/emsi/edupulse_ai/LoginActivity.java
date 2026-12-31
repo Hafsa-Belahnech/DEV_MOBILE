@@ -16,13 +16,16 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast; //Toast permet d'afficher un petit message temporaire à l'écran, pour informer l'utilisateur lorsque les identifiants sont incorrects..
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity; //Activity b compatibilité AndroidX.
 
+
+//imports de Room
 import com.emsi.edupulse_ai.dao.EtudiantDAO;
 import com.emsi.edupulse_ai.database.AppDB;
 import com.emsi.edupulse_ai.database.DatabaseClient;
 import com.emsi.edupulse_ai.entity.Etudiant;
 
+//imports de Java
 import java.util.Locale; //permet de convertir le username en minuscules de manière indépendante de la langue configurée sur le téléphone.
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -41,6 +44,8 @@ public class LoginActivity extends AppCompatActivity {
      * EXTRA_USERNAME conserve la clé "username" déjà utilisée
      * dans les autres parties du projet.
      */
+
+    //Clés constants bach nssifto données f Intent l'Activity jaya.
     public static final String EXTRA_USERNAME = "username"; //Elles permettent de transmettre des informations entre deux Activities en utilisant des clés connues.
     public static final String EXTRA_ETUDIANT_ID = "etudiant_id";
     public static final String EXTRA_ROLE = "role";
@@ -121,7 +126,7 @@ public class LoginActivity extends AppCompatActivity {
 
         // Récupération du nom d'utilisateur et suppression des espaces inutiles.
         String user = etUsername.getText().toString()
-                .trim()
+                .trim() //kay7ayyad spaces
                 .toLowerCase(Locale.ROOT);
 
         // Récupération du mot de passe saisi.
@@ -156,7 +161,7 @@ public class LoginActivity extends AppCompatActivity {
         databaseExecutor.execute(() -> {
 
             Etudiant etudiant =
-                    etudiantDAO.verifierConnexion(user, pwd);
+                    etudiantDAO.verifierConnexion(user, pwd); //Requête f background thread.
 
             /*
              * Retour au thread principal pour mettre à jour l'interface
