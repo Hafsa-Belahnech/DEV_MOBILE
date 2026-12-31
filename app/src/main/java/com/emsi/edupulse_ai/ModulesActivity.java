@@ -6,20 +6,25 @@
  */
 
 
+
 package com.emsi.edupulse_ai;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -38,13 +43,22 @@ public class ModulesActivity extends AppCompatActivity {
     private final List<String> nomsAffiches = new ArrayList<>();
 
     private ArrayAdapter<String> adapter;
+
     private ListView listModules;
     private Spinner spinnerVigilance;
     private TextView tvDetails;
 
-    private Module moduleSelectionne = null;
-    private String username;
+    private Button btnAjouterModule;
+    private Button btnModifierModule;
+    private Button btnSupprimerModule;
+    private Button btnConseils;
+    private Button btnRetour;
 
+    private Module moduleSelectionne;
+    private String username;
+    private String niveauFiltre = "Tous";
+
+    private int etudiantId;
     private AppDB database;
 
     @Override
@@ -66,13 +80,14 @@ public class ModulesActivity extends AppCompatActivity {
         spinnerVigilance = findViewById(R.id.spinnerVigilance);
         tvDetails = findViewById(R.id.tvDetails);
 
-        Button btnConseils = findViewById(R.id.btnConseils);
-        Button btnRetour = findViewById(R.id.btnRetour);
+        btnAjouterModule = findViewById(R.id.btnAjouterModule);
+        btnModifierModule = findViewById(R.id.btnModifierModule);
+        btnSupprimerModule = findViewById(R.id.btnSupprimerModule);
+        btnConseils = findViewById(R.id.btnConseils);
+        btnRetour = findViewById(R.id.btnRetour);
 
-        // Connexion à la base de données Room
         database = DatabaseClient.getInstance(this);
 
-        // Vérifier l'identification de l'étudiant
         if (username == null || username.trim().isEmpty()) {
             Toast.makeText(this,
                     "Étudiant non identifié",
@@ -83,71 +98,7 @@ public class ModulesActivity extends AppCompatActivity {
 
         username = username.trim();
 
-        // Récupérer les modules de l'étudiant connecté
-        chargerModulesDepuisRoom();
-
-        // Configurer la liste
-        adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_single_choice,
-                nomsAffiches
-        );
-
-        listModules.setAdapter(adapter);
-        listModules.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-
-        // Configurer le filtre
-        configurerSpinner();
-
-        // Afficher tous les modules au démarrage
-        appliquerFiltre("Tous");
-
-        // Afficher les détails du module sélectionné
-        listModules.setOnItemClickListener((parent, view, position, id) -> {
-
-            moduleSelectionne = modulesAffiches.get(position);
-
-            tvDetails.setText(
-                    "Code : " + moduleSelectionne.getCode()
-                            + "\nProgression : " + moduleSelectionne.getProgression() + "%"
-                            + "\nActivité : " + moduleSelectionne.getActivite()
-                            + "\nVigilance : " + moduleSelectionne.getVigilance()
-            );
-        });
-
-        // Ouvrir la page Conseils
-        btnConseils.setOnClickListener(v -> {
-
-            if (moduleSelectionne == null) {
-                Toast.makeText(this,
-                        "Choisis d'abord un module",
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            Intent intent = new Intent(
-                    ModulesActivity.this,
-                    ConseilsActivity.class
-            );
-
-            intent.putExtra("module_name", moduleSelectionne.getNom());
-            intent.putExtra("vigilance", moduleSelectionne.getVigilance());
-
-            // Important : transmettre le username pour enregistrer la demande
-            intent.putExtra("username", username);
-
-            startActivity(intent);
-        });
-
-        // Retour au Dashboard
-        btnRetour.setOnClickListener(v -> retourDashboard());
-    }
-
-    // Charger les modules depuis Room
-    private void chargerModulesDepuisRoom() {
-
-        tousLesModules.clear();
-
+        // Récupérer l'étudiant connecté
         Etudiant etudiant = database
                 .recupEtudiantDAO()
                 .rechercherParUsername(username);
@@ -160,22 +111,82 @@ public class ModulesActivity extends AppCompatActivity {
             return;
         }
 
+        etudiantId = etudiant.getId();
+
+        // Configurer la liste
+        adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_single_choice,
+                nomsAffiches
+        );
+
+        listModules.setAdapter(adapter);
+        listModules.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+
+        configurerSpinner();
+
+        // Charger les modules de cet étudiant uniquement
+        chargerModulesDepuisRoom();
+
+        listModules.setOnItemClickListener((parent, view, position, id) -> {
+            if (position >= 0 && position < modulesAffiches.size()) {
+                moduleSelectionne = modulesAffiches.get(position);
+                afficherDetails(moduleSelectionne);
+            }
+        });
+
+        // Ajouter un module
+        btnAjouterModule.setOnClickListener(v -> afficherDialogueModule(null));
+
+        // Modifier le module sélectionné
+        btnModifierModule.setOnClickListener(v -> {
+            if (!verifierSelection()) return;
+            afficherDialogueModule(moduleSelectionne);
+        });
+
+        // Supprimer le module sélectionné
+        btnSupprimerModule.setOnClickListener(v -> {
+            if (!verifierSelection()) return;
+            confirmerSuppression();
+        });
+
+        // Ouvrir ConseilsActivity
+        btnConseils.setOnClickListener(v -> {
+            if (!verifierSelection()) return;
+
+            Intent intent = new Intent(
+                    ModulesActivity.this,
+                    ConseilsActivity.class
+            );
+
+            intent.putExtra("module_name", moduleSelectionne.getNom());
+            intent.putExtra("vigilance", moduleSelectionne.getVigilance());
+            intent.putExtra("username", username);
+
+            startActivity(intent);
+        });
+
+        // Retour Dashboard
+        btnRetour.setOnClickListener(v -> retourDashboard());
+    }
+
+    // Charger uniquement les modules de l'étudiant connecté
+    private void chargerModulesDepuisRoom() {
+
+        tousLesModules.clear();
+
         List<Module> modules = database
                 .recupModuleDAO()
-                .afficherParEtudiant(etudiant.getId());
+                .afficherParEtudiant(etudiantId);
 
         if (modules != null) {
             tousLesModules.addAll(modules);
         }
 
-        if (tousLesModules.isEmpty()) {
-            Toast.makeText(this,
-                    "Aucun module trouvé pour cet étudiant",
-                    Toast.LENGTH_LONG).show();
-        }
+        appliquerFiltre(niveauFiltre);
     }
 
-    // Configurer le Spinner de vigilance
+    // Configurer le filtre
     private void configurerSpinner() {
 
         String[] niveaux = {"Tous", "Faible", "Moyen", "Élevé"};
@@ -194,7 +205,6 @@ public class ModulesActivity extends AppCompatActivity {
 
         spinnerVigilance.setOnItemSelectedListener(
                 new AdapterView.OnItemSelectedListener() {
-
                     @Override
                     public void onItemSelected(
                             AdapterView<?> parent,
@@ -202,7 +212,8 @@ public class ModulesActivity extends AppCompatActivity {
                             int position,
                             long id
                     ) {
-                        appliquerFiltre(niveaux[position]);
+                        niveauFiltre = niveaux[position];
+                        appliquerFiltre(niveauFiltre);
                     }
 
                     @Override
@@ -212,7 +223,7 @@ public class ModulesActivity extends AppCompatActivity {
         );
     }
 
-    // Filtrer les modules selon le niveau de vigilance
+    // Appliquer le filtre de vigilance
     private void appliquerFiltre(String niveau) {
 
         modulesAffiches.clear();
@@ -221,7 +232,8 @@ public class ModulesActivity extends AppCompatActivity {
         for (Module module : tousLesModules) {
 
             if (niveau.equals("Tous")
-                    || module.getVigilance().equalsIgnoreCase(niveau)) {
+                    || (module.getVigilance() != null
+                    && module.getVigilance().equalsIgnoreCase(niveau))) {
 
                 modulesAffiches.add(module);
                 nomsAffiches.add(module.getNom());
@@ -232,15 +244,262 @@ public class ModulesActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
         }
 
-        listModules.clearChoices();
         moduleSelectionne = null;
+        listModules.clearChoices();
 
         tvDetails.setText(
                 "Sélectionne un module pour voir ses informations."
         );
     }
 
-    // Retour au Dashboard
+    // Afficher les détails
+    private void afficherDetails(Module module) {
+
+        tvDetails.setText(
+                "Nom : " + module.getNom()
+                        + "\nCode : " + module.getCode()
+                        + "\nProgression : " + module.getProgression() + "%"
+                        + "\nActivité : " + module.getActivite()
+                        + "\nVigilance : " + module.getVigilance()
+        );
+    }
+
+    // Vérifier qu'un module est sélectionné
+    private boolean verifierSelection() {
+
+        if (moduleSelectionne == null) {
+            Toast.makeText(this,
+                    "Choisis d'abord un module",
+                    Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        return true;
+    }
+
+    // Dialogue d'ajout ou de modification
+    private void afficherDialogueModule(Module moduleAModifier) {
+
+        boolean modification = moduleAModifier != null;
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        layout.setPadding(padding, padding, padding, padding);
+
+        EditText inputNom = creerChamp("Nom du module");
+        EditText inputCode = creerChamp("Code du module");
+        EditText inputActivite = creerChamp("Activité");
+        EditText inputProgression = creerChamp("Progression (0 à 100)");
+
+        inputProgression.setInputType(InputType.TYPE_CLASS_NUMBER);
+
+        Spinner spinnerNiveau = new Spinner(this);
+
+        String[] niveaux = {"Faible", "Moyen", "Élevé"};
+
+        ArrayAdapter<String> niveauAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                niveaux
+        );
+
+        niveauAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spinnerNiveau.setAdapter(niveauAdapter);
+
+        layout.addView(inputNom);
+        layout.addView(inputCode);
+        layout.addView(inputActivite);
+        layout.addView(inputProgression);
+        layout.addView(spinnerNiveau);
+
+        // Préremplir les champs en cas de modification
+        if (modification) {
+
+            inputNom.setText(moduleAModifier.getNom());
+            inputCode.setText(moduleAModifier.getCode());
+            inputActivite.setText(moduleAModifier.getActivite());
+            inputProgression.setText(
+                    String.valueOf(moduleAModifier.getProgression())
+            );
+
+            int position = 0;
+
+            for (int i = 0; i < niveaux.length; i++) {
+                if (niveaux[i].equalsIgnoreCase(
+                        moduleAModifier.getVigilance())) {
+                    position = i;
+                    break;
+                }
+            }
+
+            spinnerNiveau.setSelection(position);
+        }
+
+        AlertDialog dialogue = new AlertDialog.Builder(this)
+                .setTitle(modification ? "Modifier le module" : "Ajouter un module")
+                .setView(layout)
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton(modification ? "Enregistrer" : "Ajouter", null)
+                .create();
+
+        dialogue.setOnShowListener(dialog -> {
+
+            dialogue.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setOnClickListener(v -> {
+
+                        String nom = inputNom.getText().toString().trim();
+                        String code = inputCode.getText().toString().trim();
+                        String activite = inputActivite.getText().toString().trim();
+                        String progressionTexte =
+                                inputProgression.getText().toString().trim();
+
+                        if (nom.isEmpty() || code.isEmpty()
+                                || activite.isEmpty()
+                                || progressionTexte.isEmpty()) {
+
+                            Toast.makeText(this,
+                                    "Remplis tous les champs",
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        int progression;
+
+                        try {
+                            progression = Integer.parseInt(progressionTexte);
+                        } catch (NumberFormatException e) {
+                            Toast.makeText(this,
+                                    "Progression invalide",
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        if (progression < 0 || progression > 100) {
+                            Toast.makeText(this,
+                                    "La progression doit être entre 0 et 100",
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        String vigilance =
+                                spinnerNiveau.getSelectedItem().toString();
+
+                        if (modification) {
+
+                            moduleAModifier.setNom(nom);
+                            moduleAModifier.setCode(code);
+                            moduleAModifier.setActivite(activite);
+                            moduleAModifier.setProgression(progression);
+                            moduleAModifier.setVigilance(vigilance);
+
+                            int resultat = database
+                                    .recupModuleDAO()
+                                    .modifier(moduleAModifier);
+
+                            if (resultat > 0) {
+                                Toast.makeText(this,
+                                        "Module modifié avec succès",
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(this,
+                                        "Modification non effectuée",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+
+                        } else {
+
+                            // Le module appartient à l'étudiant connecté
+                            Module nouveauModule = new Module(
+                                    etudiantId,
+                                    nom,
+                                    code,
+                                    progression,
+                                    activite,
+                                    vigilance
+                            );
+
+                            long resultat = database
+                                    .recupModuleDAO()
+                                    .inserer(nouveauModule);
+
+                            if (resultat != -1) {
+                                Toast.makeText(this,
+                                        "Module ajouté avec succès",
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(this,
+                                        "Ajout impossible",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        }
+
+                        chargerModulesDepuisRoom();
+                        dialogue.dismiss();
+                    });
+        });
+
+        dialogue.show();
+    }
+
+    // Créer un champ de saisie
+    private EditText creerChamp(String hint) {
+
+        EditText editText = new EditText(this);
+        editText.setHint(hint);
+        editText.setSingleLine(true);
+
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        params.bottomMargin = (int) (
+                8 * getResources().getDisplayMetrics().density
+        );
+
+        editText.setLayoutParams(params);
+
+        return editText;
+    }
+
+    // Confirmation avant suppression
+    private void confirmerSuppression() {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Supprimer le module")
+                .setMessage(
+                        "Voulez-vous vraiment supprimer le module "
+                                + moduleSelectionne.getNom() + " ?"
+                )
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Supprimer", (dialog, which) -> {
+
+                    int resultat = database
+                            .recupModuleDAO()
+                            .supprimer(moduleSelectionne);
+
+                    if (resultat > 0) {
+                        Toast.makeText(this,
+                                "Module supprimé",
+                                Toast.LENGTH_SHORT).show();
+
+                        chargerModulesDepuisRoom();
+                    } else {
+                        Toast.makeText(this,
+                                "Suppression impossible",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
+    // Retour Dashboard
     private void retourDashboard() {
 
         Intent intent = new Intent(
